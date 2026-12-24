@@ -102,6 +102,9 @@ With `NESSO_AUTOFLASH` set to `true`, at start-up the brick reads the firmware
 version of a Nesso attached to the board over USB and, if it is not the one
 shipped with the brick, writes it with `esptool`.
 
+Attach the Nesso **before starting the app**: the app gets access to the USB
+serial ports when it starts, so a Nesso attached later may not be reachable.
+
 It is off by default because it **resets the device on the port**. The USB
 identifiers say "an Espressif device", not "a Nesso N1": another ESP32 attached
 to the board would be reset and overwritten.
