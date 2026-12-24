@@ -1,0 +1,31 @@
+id: balsick:nesso_companion
+version: 1.0.0
+name: Nesso N1 Companion
+description: Turns an Arduino Nesso N1 into a wireless companion for your app, with its sensors, buttons, Modulinos and a dashboard on its screen.
+author: Enrico Balsamo, Pierluigi Vona
+author_handle: balsick
+brick_repo: https://github.com/balsick/nesson1-applab-companion
+license: MIT
+
+category: miscellaneous
+min_app_cli: 0.15.0
+
+ports:
+  - 8077
+
+variables:
+  - name: NESSO_PORT
+    description: "TCP port of the companion WebSocket server. The brick exposes 8077; to use another one, also add it to 'ports' in app.yaml."
+    default_value: "8077"
+  - name: NESSO_NAME
+    description: "Name of the app shown on the Nesso, in its board picker and on its screen."
+    default_value: "Nesso Companion"
+  - name: NESSO_DEFAULT_RATE_HZ
+    description: "Streaming rate (Hz) of the sensors registered without an explicit rate_hz."
+    default_value: "10"
+  - name: NESSO_SCREEN_IDLE_S
+    description: "Seconds without touch or key before the Nesso blanks its screen. 0 keeps it lit."
+    default_value: "60"
+  - name: NESSO_AUTOFLASH
+    description: "Set to true to check a Nesso attached over USB at start-up and flash the firmware shipped with the brick if it differs. It resets whatever Espressif device is on the port."
+    default_value: "false"

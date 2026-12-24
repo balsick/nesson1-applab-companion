@@ -4,12 +4,7 @@ It speaks the same protocol as the sketch: connects, says hello, prints the
 handshake the App sent back, then streams a little motion and fires one of each
 event so every callback path gets exercised.
 
-Run it from inside the App container, which already has `websockets`:
-
-    docker exec nesso-companion-main-1 \\
-        /app/.cache/.venv/bin/python /app/tools/fake_nesso.py
-
-Or from any machine on the network:
+Run it from any machine on the network, with ``websockets`` installed::
 
     python3 tools/fake_nesso.py ws://<board-ip>:8077/nesso
 """
